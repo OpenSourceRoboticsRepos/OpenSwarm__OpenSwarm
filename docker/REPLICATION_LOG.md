@@ -4,23 +4,23 @@ year: 2016
 repo: OpenSwarm__OpenSwarm
 url: https://github.com/OpenSwarm/OpenSwarm
 commit: 6f4a701
-paper: OpenSwarm: An event-driven embedded operating system for miniature robots
+paper: "OpenSwarm: An event-driven embedded operating system for miniature robots"
 languages: C (dsPIC30F, Microchip XC16), dsPIC assembly
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/build_firmware.sh, docker/run_demo.sh, docker/footprint.sh, docker/demo_events.c
 base_image: ubuntu:20.04 (+ i386 libs, XC16 v1.33 free, MPLAB X v5.50 mdb)
-gpu_required: no
+gpu_required: "no"
 data: none
 demo: cross-compile the MPLAB X project with XC16 1.33 and report memory use; build a kernel demo (3 preemptive processes + user event) and run it headless on the MPLAB SIM dsPIC30F6014A simulator via mdb
 run_command: docker build --progress=plain -t osrr/openswarm__openswarm:demo . && docker run --rm --name osrr_openswarm osrr/openswarm__openswarm:demo
 result: success
-result_detail: firmware builds (49 files; 38172 B flash, 5846 B RAM incl. 4112 B heap); OS objects ~21.9 kB flash at -O0 (~14.3 kB at -O1), 1152 B static RAM vs paper ~12 kB ROM/~1 kB RAM; simulated: 3 processes preempted round-robin, 50/50 events delivered, PASS
+result_detail: "firmware builds (49 files; 38172 B flash, 5846 B RAM incl. 4112 B heap); OS objects ~21.9 kB flash at -O0 (~14.3 kB at -O1), 1152 B static RAM vs paper ~12 kB ROM/~1 kB RAM; simulated: 3 processes preempted round-robin, 50/50 events delivered, PASS"
 fixes: XC16 BitRock installer deadlocks after "Installation completed" -> run under timeout and verify; generated nbproject makefiles absent -> own build script reading configurations.xml; IR comm calibration (SYS_COMMUNICATION_USED) busy-waits for robot sensors/motors -> disabled in a sim-only source copy; SR/CORCON IPL left raised blocks scheduler tick -> upstream main_thread.c IPL-reset workaround used in demo loops
 image_size: 4.97 GB
 build_minutes: 10
 work_minutes: 45
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
