@@ -86,7 +86,8 @@ Total run time of the container is ~1 m 50 s.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2016/repos/OpenSwarm__OpenSwarm
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/OpenSwarm__OpenSwarm.git
+cd OpenSwarm__OpenSwarm
 docker build --progress=plain -t osrr/openswarm__openswarm:demo .
 docker run --rm --name osrr_openswarm osrr/openswarm__openswarm:demo
 # longer simulation: -e SIM_MS=60000 ; artefacts: -v $PWD/out:/work/out
